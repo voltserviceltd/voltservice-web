@@ -8,7 +8,7 @@ import { FeatureGrid } from "@/components/marketing/feature-grid";
 import { ServiceCard } from "@/components/marketing/service-card";
 import { ProjectCard } from "@/components/marketing/project-card";
 import { ProcessSteps } from "@/components/marketing/process-steps";
-import { ResearchStrip } from "@/components/marketing/research-strip";
+import { SubbydocsStrip } from "@/components/marketing/subbydocs-strip";
 import { ChecklistPanel } from "@/components/marketing/checklist-panel";
 import { FounderBlock } from "@/components/marketing/founder-block";
 import { CTASection } from "@/components/marketing/cta-section";
@@ -85,7 +85,7 @@ export default function HomePage() {
       </PageSection>
 
       <PageSection aria-label="What we're working on now">
-        <ResearchStrip />
+        <SubbydocsStrip />
       </PageSection>
 
       <PageSection flushTop>

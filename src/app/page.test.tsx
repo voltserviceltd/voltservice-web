@@ -19,4 +19,13 @@ describe("HomePage", () => {
       expect(link).toHaveAttribute("href", "/contact");
     }
   });
+
+  it("introduces Subbydocs and links to its site", () => {
+    render(<HomePage />);
+    expect(screen.getByRole("heading", { level: 2, name: "Meet Subbydocs." })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /see subbydocs \(opens in a new tab\)/i })).toHaveAttribute(
+      "href",
+      "https://subbydocs.com",
+    );
+  });
 });

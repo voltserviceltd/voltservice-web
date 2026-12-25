@@ -29,7 +29,7 @@ export default function TermsPage() {
 
       <PageSection flushTop>
         <Prose>
-          <p className="text-base text-text-muted">Last updated: {legalPolicy.lastUpdated}</p>
+          <p className="text-base text-text-muted">Last updated: {legalPolicy.termsLastUpdated}</p>
 
           <h2>About us</h2>
           <p>
