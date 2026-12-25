@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
         destination: "/about",
         permanent: true,
       },
+      {
+        // Linked from the contractor research emails.
+        source: "/research",
+        destination: "/privacy#research",
+        permanent: true,
+      },
     ];
   },
 };

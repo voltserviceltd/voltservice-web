@@ -4,12 +4,13 @@ import { SectionHeader } from "@/components/primitives/section-header";
 import { Prose } from "@/components/primitives/prose";
 import { companyContent } from "@/lib/content/service/company-content";
 import { legalPolicy } from "@/lib/content/service/legal-policy";
+import { subbydocsContent } from "@/lib/content/service/subbydocs-content";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy policy | VoltService",
   description:
-    "How VOLTSERVICE LTD collects, uses and protects personal data, including people we contact for research.",
+    "How VOLTSERVICE LTD collects, uses and protects personal data, including people we contacted for research.",
   path: "/privacy",
 });
 
@@ -31,7 +32,7 @@ export default function PrivacyPage() {
 
       <PageSection flushTop>
         <Prose>
-          <p className="text-base text-text-muted">Last updated: {legalPolicy.lastUpdated}</p>
+          <p className="text-base text-text-muted">Last updated: {legalPolicy.privacyLastUpdated}</p>
 
           <h2 id="who">Who we are</h2>
           <p>
@@ -70,9 +71,9 @@ export default function PrivacyPage() {
 
           <h2 id="research">Research contacts</h2>
           <p>
-            If we emailed you about how your firm collects insurance and RAMS from subcontractors,
-            this section is for you. More about the research is on our{" "}
-            <a href="/research">research page</a>.
+            In late 2026 we emailed some small firms to ask how they collect insurance and RAMS from
+            subcontractors. That research has ended and we no longer send those emails. If you
+            received one, this section is for you.
           </p>
           <ul>
             <li>
@@ -81,32 +82,35 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>What we hold:</strong> your name, role, business email address and company
-              name, plus anything you tell us if you reply.
+              name, plus anything you told us if you replied.
             </li>
             <li>
-              <strong>Why:</strong> research into how small contractors handle subcontractor
-              paperwork. We are not selling anything in these emails.
+              <strong>Why:</strong> to understand how small contractors handle subcontractor
+              paperwork. We won&apos;t use your details to sell you anything, including Subbydocs.
             </li>
             <li>
               <strong>Lawful basis:</strong> our legitimate interest in understanding a business
-              problem before building anything. We only contact business addresses of limited
-              companies.
-            </li>
-            <li>
-              <strong>How often:</strong> {legalPolicy.researchFollowUps}. Then we stop.
+              problem. We only contacted business addresses of limited companies.
             </li>
             <li>
               <strong>How long:</strong> {legalPolicy.researchRetention}, then deleted.
             </li>
             <li>
-              <strong>To stop:</strong> reply &ldquo;no thanks&rdquo; or email{" "}
+              <strong>To have them deleted sooner:</strong> email{" "}
               <a href={`${mailtoHref}?subject=${encodeURIComponent("No thanks: please remove me")}`}>
                 {email}
               </a>
-              . We&apos;ll delete your details and keep only a note of your email address so we never
-              contact you again.
+              . We&apos;ll keep only a note of your email address so we never contact you again.
             </li>
           </ul>
+
+          <h2 id="subbydocs">Subbydocs</h2>
+          <p>
+            Subbydocs is our product for collecting and checking subcontractor documents. If you
+            visit <a href={subbydocsContent.siteUrl}>subbydocs.com</a>, book a demo or use the demo,
+            the <a href={subbydocsContent.privacyUrl}>Subbydocs privacy notice</a> applies instead of
+            this one. It explains what we collect, where it&apos;s kept and for how long.
+          </p>
 
           <h2 id="sharing">Who we share data with</h2>
           <p>

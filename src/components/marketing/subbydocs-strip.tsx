@@ -1,12 +1,13 @@
+import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/primitives/button-link";
 import { IconTile } from "@/components/primitives/icon-tile";
 import { reveal } from "@/components/primitives/reveal";
 import { Tag } from "@/components/primitives/tag";
-import { researchContent } from "@/lib/content/service/research-content";
+import { subbydocsContent } from "@/lib/content/service/subbydocs-content";
 
-/** "Right now" strip. Backs up the contractor research emails; no pitch. */
-export function ResearchStrip() {
-  const { strip } = researchContent;
+/** "Right now" strip introducing Subbydocs (Figma "Section/Right now"). */
+export function SubbydocsStrip() {
+  const { siteUrl, strip } = subbydocsContent;
 
   return (
     <div
@@ -23,8 +24,16 @@ export function ResearchStrip() {
         </h2>
         <p className="text-lg leading-relaxed md:text-xl">{strip.description}</p>
       </div>
-      <ButtonLink href={strip.actionHref} variant="dark" className="w-full lg:w-auto dark:bg-ink dark:text-paper dark:border-ink">
-        {strip.actionLabel}
+      <ButtonLink
+        href={siteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="dark"
+        icon={ArrowUpRight}
+        className="w-full lg:w-auto dark:bg-ink dark:text-paper dark:border-ink"
+      >
+        {strip.actionLabel}{" "}
+        <span className="sr-only">(opens in a new tab)</span>
       </ButtonLink>
     </div>
   );

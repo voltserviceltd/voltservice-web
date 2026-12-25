@@ -56,11 +56,6 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <Link href="/research" className={linkClass}>
-                  Contractor research
-                </Link>
-              </li>
-              <li>
                 <a
                   href={founderLinkedInUrl}
                   target="_blank"
