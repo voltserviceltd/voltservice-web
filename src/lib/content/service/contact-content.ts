@@ -1,29 +1,44 @@
-// Page-specific copy for "/contact". Direct-email approach — no submission
-// form, API route, or third-party mail provider yet (see doc/companywebsite.md,
-// "Current Contact Approach"). Revisit only when the upgrade triggers there are met.
+import { companyContent } from "@/lib/content/service/company-content";
+
+// Copy for "/contact" and the contact band on other pages. Visitors email us
+// directly: there is no form (see doc/companywebsite.md, "Current Contact Approach").
 export const contactContent = {
   seo: {
-    title: "Contact | VoltService",
+    title: "Contact",
     description:
-      "Email VoltService directly to start a project — a new website, application, digital system, or support for existing software.",
+      "Email VoltService to start a project: a new website, an app, an internal system, or help with software you already have.",
     path: "/contact",
   },
   header: {
-    eyebrow: "Contact",
     title: "Start a project with VoltService.",
     description:
-      "Whether you need a new website, a custom application, an internal system, or support improving existing software, we can help you understand the best next step.",
+      "A new website, an app, an internal system, or help with software you already have. We’ll help you work out the best next step.",
   },
-  email: "voltservice@metalbrain.net",
-  mailtoSubject: "Project enquiry for VoltService",
-  introLine:
-    "Email VoltService directly with a short outline of what you need built, improved, or supported.",
-  fallbackLine: "If your email app doesn't open automatically, copy the address above.",
-  ctaLabel: "Email VoltService",
-  prompts: [
-    "What kind of software do you need help with?",
-    "What business problem are you trying to solve?",
-    "Is this a new build, an improvement, or support for an existing system?",
-    "What is the best way to reply?",
-  ],
+  panel: {
+    title: "Email us directly",
+    description: "Send a short outline of what you need built, improved or supported.",
+    emailLabel: "Email VoltService",
+    copyLabel: "Copy address",
+    copiedLabel: "Copied",
+    hint: "If your email app doesn’t open, copy the address instead.",
+    copiedHint: "Address copied. Paste it into your email app.",
+    copyFailedHint: "We couldn’t copy the address. Please select it above.",
+  },
+  prompts: {
+    title: "Useful things to include.",
+    description: "A few lines are enough. You don’t need a full brief.",
+    items: [
+      "What kind of software do you need help with?",
+      "What business problem are you trying to solve?",
+      "Is it a new build, an improvement, or support for something you already have?",
+      "What is the best way to reply?",
+    ],
+  },
+  band: {
+    title: "Have work around the work?",
+    description:
+      "Tell us what takes too long today. Email a short outline and we’ll help you work out the best next step.",
+  },
 } as const;
+
+export const enquiryHref = `mailto:${companyContent.email}?subject=${encodeURIComponent("Project enquiry for VoltService")}`;

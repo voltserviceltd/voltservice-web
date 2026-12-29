@@ -3,20 +3,29 @@ export type Route = {
   label: string;
 };
 
-/** Single source of truth for primary navigation — used by header and footer. */
-export const primaryNavRoutes: Route[] = [
-  { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-];
+export const sectionIds = {
+  products: "products",
+  services: "services",
+  howWeWork: "how-we-work",
+} as const;
 
+export const productsRoute: Route = { href: `/#${sectionIds.products}`, label: "Products" };
 export const contactRoute: Route = { href: "/contact", label: "Contact" };
 
-/** The site-wide "Start a project" action, shown as the header/nav CTA. */
-export const primaryCta: Route = { href: "/contact", label: "Start a project" };
+/** Header links. Products and How we work are sections of the home page. */
+export const primaryNavRoutes: readonly Route[] = [
+  productsRoute,
+  { href: "/services", label: "Services" },
+  { href: `/#${sectionIds.howWeWork}`, label: "How we work" },
+  { href: "/about", label: "About" },
+  contactRoute,
+];
 
-/** Legal pages linked from the footer (not part of the primary nav). */
-export const legalRoutes: Route[] = [
+/** The main action, shown as a button across the site. */
+export const primaryCta: Route = { href: contactRoute.href, label: "Discuss a project" };
+
+/** Legal pages, linked from the footer. */
+export const legalRoutes: readonly Route[] = [
   { href: "/privacy", label: "Privacy policy" },
   { href: "/terms", label: "Terms of use" },
 ];

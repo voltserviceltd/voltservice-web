@@ -1,82 +1,107 @@
 import type { Metadata } from "next";
-import { PageSection } from "@/components/primitives/page-section";
-import { SectionHeader } from "@/components/primitives/section-header";
-import { Prose } from "@/components/primitives/prose";
+import Link from "next/link";
+import { LegalPage, type LegalSection } from "@/components/marketing/legal-page";
 import { companyContent } from "@/lib/content/service/company-content";
 import { legalPolicy } from "@/lib/content/service/legal-policy";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms of use | VoltService",
+  title: "Terms of use",
   description: "Terms for using the VoltService website.",
   path: "/terms",
 });
 
 const { legalName, jurisdiction, companyNumber, registeredOffice, email } = companyContent;
 
+const sections: readonly LegalSection[] = [
+  {
+    id: "about",
+    title: "About us",
+    body: (
+      <p>
+        This website is run by {legalName}, registered in {jurisdiction} (company number{" "}
+        {companyNumber}), registered office {registeredOffice}.
+      </p>
+    ),
+  },
+  {
+    id: "using",
+    title: "Using this website",
+    body: (
+      <p>
+        You may browse and share pages from this website for your own information. Please don’t copy
+        our content, design or code for commercial use without asking first.
+      </p>
+    ),
+  },
+  {
+    id: "information",
+    title: "Information on this website",
+    body: (
+      <p>
+        We keep the information here accurate and up to date, but it’s general information, not
+        advice or an offer. Prices, scope and timings for any project are only set out in a written
+        proposal agreed with you.
+      </p>
+    ),
+  },
+  {
+    id: "links",
+    title: "Links to other websites",
+    body: (
+      <p>
+        We link to other websites, such as our products and Companies House. Each product’s website
+        has its own terms and privacy notice. We aren’t responsible for the content of other
+        companies’ websites or how they handle your data.
+      </p>
+    ),
+  },
+  {
+    id: "liability",
+    title: "Liability",
+    body: (
+      <p>
+        Nothing in these terms limits liability that can’t be limited by law. Otherwise, we aren’t
+        liable for any loss arising from use of this website or reliance on its content.
+      </p>
+    ),
+  },
+  {
+    id: "privacy",
+    title: "Privacy",
+    body: (
+      <p>
+        How we handle personal data is explained in our <Link href="/privacy">privacy policy</Link>.
+      </p>
+    ),
+  },
+  {
+    id: "law",
+    title: "Law",
+    body: (
+      <p>
+        These terms are governed by the law of England and Wales, and its courts have jurisdiction.
+      </p>
+    ),
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    body: (
+      <p>
+        Questions about these terms: <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    ),
+  },
+];
+
 export default function TermsPage() {
   return (
-    <>
-      <PageSection>
-        <SectionHeader
-          eyebrow="Legal"
-          eyebrowTone="ink"
-          title="Terms of use."
-          description="The terms for using this website. Work we do for clients is covered by a separate written agreement."
-          as="h1"
-        />
-      </PageSection>
-
-      <PageSection flushTop>
-        <Prose>
-          <p className="text-base text-text-muted">Last updated: {legalPolicy.termsLastUpdated}</p>
-
-          <h2>About us</h2>
-          <p>
-            This website is run by {legalName}, registered in {jurisdiction} (company number{" "}
-            {companyNumber}), registered office {registeredOffice}.
-          </p>
-
-          <h2>Using this website</h2>
-          <p>
-            You may browse and share pages from this website for your own information. Please
-            don&apos;t copy our content, design or code for commercial use without asking first.
-          </p>
-
-          <h2>Information on this website</h2>
-          <p>
-            We keep the information here accurate and up to date, but it&apos;s general information,
-            not advice or an offer. Prices, scope and timings for any project are only set out in a
-            written proposal agreed with you.
-          </p>
-
-          <h2>Links to other websites</h2>
-          <p>
-            We link to other websites, such as our work examples and Companies House. We aren&apos;t
-            responsible for their content or how they handle your data.
-          </p>
-
-          <h2>Liability</h2>
-          <p>
-            Nothing in these terms limits liability that can&apos;t be limited by law. Otherwise, we
-            aren&apos;t liable for any loss arising from use of this website or reliance on its
-            content.
-          </p>
-
-          <h2>Privacy</h2>
-          <p>
-            How we handle personal data is explained in our <a href="/privacy">privacy policy</a>.
-          </p>
-
-          <h2>Law</h2>
-          <p>These terms are governed by the law of England and Wales, and its courts have jurisdiction.</p>
-
-          <h2>Contact</h2>
-          <p>
-            Questions about these terms: <a href={`mailto:${email}`}>{email}</a>.
-          </p>
-        </Prose>
-      </PageSection>
-    </>
+    <LegalPage
+      title="Terms of use."
+      description="The terms for using this website. Work we do for clients is covered by a separate written agreement."
+      lastUpdated={legalPolicy.termsLastUpdated}
+      sections={sections}
+    />
   );
 }

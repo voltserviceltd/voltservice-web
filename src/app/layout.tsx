@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { SiteLayoutContent } from "@/components/layout/site-layout-content";
+import { homeContent } from "@/lib/content/service/home-content";
 import { clientEnv } from "@/lib/env/env";
 import { buildOrganizationJsonLd } from "@/lib/seo/organization-json-ld";
-import { ThemeProvider } from "@/components/providers/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
+import { titleTemplate } from "@/lib/seo/page-metadata";
 import { cn } from "@/lib/utils";
 import "@/styles/globals.css";
 
@@ -15,10 +15,11 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
+// The logo's wordmark only.
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage-grotesque",
   subsets: ["latin"],
-  weight: ["700", "800"],
+  weight: ["800"],
   display: "swap",
 });
 
@@ -32,16 +33,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(clientEnv.siteUrl),
   title: {
-    default: "VoltService Ltd — Software Services Built Around Your Business",
-    template: "%s — VoltService Ltd",
+    default: homeContent.seo.title,
+    template: titleTemplate,
   },
-  description:
-    "VoltService Ltd designs and develops reliable websites, applications, and digital systems that help businesses improve operations, serve customers, and grow with confidence.",
+  description: homeContent.seo.description,
 };
-
-// Marks the document as JS-capable before first paint, so scroll reveals
-// (see RevealObserver) never hide content for visitors without JavaScript.
-const jsFlagScript = "document.documentElement.classList.add('js')";
 
 export default function RootLayout({
   children,
@@ -51,32 +47,21 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      suppressHydrationWarning
       className={cn(
-        "h-full",
-        "antialiased",
+        "h-full antialiased",
         instrumentSans.variable,
         bricolageGrotesque.variable,
         jetbrainsMono.variable,
       )}
     >
       <body className="flex min-h-full flex-col">
-        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(buildOrganizationJsonLd()),
           }}
         />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <SiteLayoutContent>{children}</SiteLayoutContent>
-          <Toaster />
-        </ThemeProvider>
+        <SiteLayoutContent>{children}</SiteLayoutContent>
       </body>
     </html>
   );

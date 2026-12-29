@@ -1,26 +1,19 @@
-// Page-specific copy for "/about".
+// Copy for "/about". Legal facts come from company-content.ts.
 export const aboutContent = {
   seo: {
-    title: "About | VOLTSERVICE LTD",
+    title: "About",
     description:
-      "VOLTSERVICE LTD is a software services company focused on practical digital delivery for businesses.",
+      "VoltService is a London software studio founded and led by Babatunde Kalejaiye. Company details for VOLTSERVICE LTD.",
     path: "/about",
   },
   header: {
-    eyebrow: "About",
-    title: "About VOLTSERVICE LTD.",
+    title: "A software studio led by the person who builds it.",
     description:
-      "VOLTSERVICE LTD is a software services company focused on practical digital delivery. Founded and led by Babatunde Kalejaiye, we design, build, and support websites, applications, and business systems that help organisations operate more effectively.",
-    secondaryDescription:
-      "Clients work directly with the person responsible for shaping and delivering their software, creating clearer communication, stronger accountability, and solutions that remain maintainable after launch.",
+      "VoltService designs, builds and supports websites, applications and business systems, and runs products of its own.",
   },
-  cta: {
-    title: "Want a practical software partner for your business?",
-    description:
-      "Use Contact to outline your priorities and the outcomes that need to move first. VOLTSERVICE LTD can help shape the idea, plan the right solution, and build software that supports your business properly.",
-    primaryLabel: "Start a project",
-    primaryHref: "/contact",
-    secondaryLabel: "View our work",
-    secondaryHref: "/work",
+  company: {
+    title: "A registered UK company.",
+    description: "The details you’d expect from a company you’re about to work with.",
+    linkLabel: "Check our Companies House record",
   },
 } as const;

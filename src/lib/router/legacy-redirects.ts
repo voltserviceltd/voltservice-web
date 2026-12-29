@@ -4,7 +4,8 @@
  * fails if the two differ).
  */
 export const legacyRedirects = [
-  { source: "/projects", destination: "/work" },
+  { source: "/projects", destination: "/#products" },
+  { source: "/work", destination: "/#products" },
   { source: "/solutions", destination: "/services" },
   { source: "/technology", destination: "/about" },
   // Linked from the contractor research emails.

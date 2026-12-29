@@ -1,75 +1,76 @@
 import type { ServiceItem } from "@/lib/content/domain/service-item";
 
-// Shared by the Home (top 3) and Services (all) pages.
-export const serviceItems: ServiceItem[] = [
+// Shared by the home page (summary) and the Services page (full detail).
+export const serviceItems: readonly ServiceItem[] = [
   {
     title: "Business websites",
-    accent: "volt",
-    icon: "monitor",
+    summary:
+      "Clear, reliable websites that explain what your business does and help customers take action.",
+    summaryIncludes: "Company sites, landing pages, booking and enquiry flows",
     description:
-      "We design and build clear, reliable websites that explain what your business does, help customers take action, and give your company a stronger digital presence.",
-    deliverables: [
+      "Clear, reliable websites that explain what your business does, help customers take action and give your company a stronger presence.",
+    includes: [
       "Company websites",
-      "Service pages and landing pages",
+      "Service and landing pages",
       "Booking and enquiry flows",
-      "Content-managed pages",
-      "Performance and accessibility improvements",
+      "Pages you can edit yourself",
+      "Performance and accessibility",
     ],
   },
   {
     title: "Web applications",
-    accent: "coral",
-    icon: "app-window",
+    summary: "Applications that help you manage customers, data, content and specialist processes.",
+    summaryIncludes: "Customer portals, dashboards, booking systems",
     description:
-      "We build web applications that help businesses manage customers, data, content, workflows, and specialist processes.",
-    deliverables: [
+      "Applications that help you manage customers, data, content, workflows and specialist processes.",
+    includes: [
       "Customer portals",
-      "Dashboards and reporting tools",
+      "Dashboards and reports",
       "Booking systems",
       "Workflow applications",
       "Admin panels",
     ],
   },
   {
-    title: "Digital systems",
-    accent: "blue",
-    icon: "workflow",
+    title: "Mobile apps",
+    summary: "iPhone and Android apps, from first prototype to store release and updates.",
+    summaryIncludes: "Prototypes, app builds, store releases",
     description:
-      "We help businesses replace scattered spreadsheets, manual processes, and disconnected tools with systems that are easier to operate and maintain.",
-    deliverables: [
-      "Internal business tools",
-      "Automation workflows",
-      "Data capture systems",
-      "Operational dashboards",
-      "Role-based access systems",
+      "iPhone and Android apps, from planning and first prototype to store release and later improvements.",
+    includes: [
+      "Planning a first version",
+      "Prototypes",
+      "App development",
+      "Store releases",
+      "New features",
     ],
   },
   {
-    title: "Product development",
-    accent: "lilac",
-    icon: "rocket",
+    title: "Internal systems",
+    summary: "Replace scattered spreadsheets and manual steps with one system that is easier to run.",
+    summaryIncludes: "Internal tools, automation, role-based access",
     description:
-      "For teams building a digital product, VoltService can support planning, prototyping, development, release, and iteration.",
-    deliverables: [
-      "MVP planning",
-      "Prototype development",
-      "Application development",
-      "Feature delivery",
-      "Technical roadmaps",
+      "Replace scattered spreadsheets, manual steps and disconnected tools with a system that is easier to run.",
+    includes: [
+      "Internal business tools",
+      "Automated workflows",
+      "Data capture",
+      "Operational dashboards",
+      "Role-based access",
     ],
   },
   {
     title: "Support and improvement",
-    accent: "mint",
-    icon: "life-buoy",
+    summary: "Fixes, maintenance and new features for software that is already live.",
+    summaryIncludes: "Bug fixes, hosting, ongoing support",
     description:
-      "Software needs to stay useful after launch. We support existing websites and applications with fixes, improvements, maintenance, and technical guidance.",
-    deliverables: [
+      "Software needs to stay useful after launch. We look after websites and applications that are already live.",
+    includes: [
       "Bug fixes",
       "Feature updates",
       "Performance improvements",
-      "Hosting and deployment support",
-      "Ongoing support retainers",
+      "Hosting and deployment",
+      "Ongoing support",
     ],
   },
 ];

@@ -1,102 +1,82 @@
-import Image from "next/image";
 import Link from "next/link";
-import { contactRoute, legalRoutes, primaryNavRoutes } from "@/lib/router/routes";
-import { founderLinkedInUrl } from "@/lib/content/service/founder-content";
-import { buildLegalLine, companyContent } from "@/lib/content/service/company-content";
 import { Logo } from "@/components/layout/logo";
-import linkedinIcon from "@/assets/social/linkedin.png";
+import { ExternalLink } from "@/components/primitives/external-link";
+import { Container } from "@/components/primitives/section";
+import { buildLegalLine, companyContent } from "@/lib/content/service/company-content";
+import { products } from "@/lib/content/service/products";
+import { legalRoutes, primaryNavRoutes, productsRoute } from "@/lib/router/routes";
+import { cn } from "@/lib/utils";
 
-const footerRoutes = [...primaryNavRoutes, contactRoute];
+const linkClass = "inline-block py-0.5 hover:text-on-dark hover:underline underline-offset-4";
 
-const linkClass =
-  "bg-[linear-gradient(var(--color-volt),var(--color-volt))] bg-[length:0_2px] bg-bottom bg-no-repeat transition-[background-size] duration-200 hover:bg-[length:100%_2px]";
-
-function FooterHeading({ children }: { children: React.ReactNode }) {
+function FooterColumn({
+  title,
+  className,
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <p className="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-volt uppercase">
-      {children}
-    </p>
+    <nav aria-label={title} className={cn("flex flex-col gap-2.5 lg:w-50", className)}>
+      <p className="type-label">{title}</p>
+      <ul className="type-small flex flex-col gap-1.5 text-on-dark-muted">{children}</ul>
+    </nav>
   );
 }
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-ink text-paper">
-      <div className="mx-auto max-w-310 px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div className="flex max-w-sm flex-col gap-4">
-            <Logo onInverse />
-            <p className="text-paper/85">
-              VoltService Ltd designs and develops reliable websites, applications, and digital
-              systems for businesses that need practical software support.
+    <footer className="band-dark">
+      <Container className="flex flex-col gap-8 pb-10 lg:gap-10 lg:pb-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line-dark pt-10 lg:flex lg:gap-12 lg:pt-14">
+          <div className="col-span-2 flex flex-col gap-4 lg:grow lg:gap-5">
+            <Logo />
+            <p className="type-small max-w-75 text-on-dark-muted">
+              A London software studio. Services for businesses, and products of our own.
             </p>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-col gap-4">
-            <FooterHeading>Company</FooterHeading>
-            <ul className="flex flex-col gap-3">
-              {footerRoutes.map((route) => (
-                <li key={route.href}>
-                  <Link href={route.href} className={linkClass}>
-                    {route.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <FooterColumn title="Products" className="hidden lg:flex">
+            {products.map((product) => (
+              <li key={product.id}>
+                <ExternalLink href={product.url} className={linkClass}>
+                  {product.name}
+                </ExternalLink>
+              </li>
+            ))}
+          </FooterColumn>
 
-          <div className="flex flex-col gap-4">
-            <FooterHeading>Get in touch</FooterHeading>
-            <ul className="flex flex-col gap-3">
-              <li>
-                <a href={`mailto:${companyContent.email}`} className={`${linkClass} break-all`}>
-                  {companyContent.email}
-                </a>
+          <FooterColumn title="Company">
+            {primaryNavRoutes.map((route) => (
+              // The wide layout has a Products column of its own.
+              <li key={route.href} className={cn(route === productsRoute && "lg:hidden")}>
+                <Link href={route.href} className={linkClass}>
+                  {route.label}
+                </Link>
               </li>
-              <li>
-                <a
-                  href={founderLinkedInUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
-                >
-                  <Image src={linkedinIcon} alt="" width={20} height={20} className="size-5" />
-                  <span className={linkClass}>LinkedIn</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </FooterColumn>
 
-          <nav aria-label="Legal" className="flex flex-col gap-4">
-            <FooterHeading>Legal</FooterHeading>
-            <ul className="flex flex-col gap-3">
-              {legalRoutes.map((route) => (
-                <li key={route.href}>
-                  <Link href={route.href} className={linkClass}>
-                    {route.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a
-                  href={companyContent.companiesHouseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  Companies House record
-                </a>
+          <FooterColumn title="Legal">
+            {legalRoutes.map((route) => (
+              <li key={route.href}>
+                <Link href={route.href} className={linkClass}>
+                  {route.label}
+                </Link>
               </li>
-            </ul>
-          </nav>
+            ))}
+            <li>
+              <ExternalLink href={companyContent.companiesHouseUrl} className={linkClass}>
+                Companies House record
+              </ExternalLink>
+            </li>
+          </FooterColumn>
         </div>
 
-        <p className="mt-12 border-t border-paper/20 pt-6 text-sm text-paper/80">
-          {buildLegalLine(year)}
-        </p>
-      </div>
+        <p className="type-small text-on-dark-muted">{buildLegalLine(new Date().getFullYear())}</p>
+      </Container>
     </footer>
   );
 }

@@ -1,31 +1,35 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Figma component "Logo": tilted Volt V mark (wiggles on hover) + wordmark. */
-export function Logo({ onInverse = false, className }: { onInverse?: boolean; className?: string }) {
+/** The Volt V. Same artwork as src/app/icon.svg. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 48 48" className={cn("shrink-0", className)}>
+      <rect width="48" height="48" rx="11" className="fill-volt" />
+      <path
+        transform="translate(-.25 -.75)"
+        d="M5.5 9.5H16l6.2 16L29.5 7h12L35 19h8L19 42.5Z"
+        className="fill-logo-ink"
+      />
+    </svg>
+  );
+}
+
+/** The mark with the wordmark, for charcoal backgrounds. Links to the home page. */
+export function Logo() {
   return (
     <Link
       href="/"
-      aria-label="VoltService home"
-      className={cn(
-        "group inline-flex items-center gap-2.5",
-        onInverse ? "text-paper" : "text-text-primary",
-        className,
-      )}
+      className="inline-flex w-fit items-center gap-3 text-logo-cream"
     >
-      <span
-        aria-hidden
-        className="grid size-10 -rotate-6 place-items-center rounded-[0.6875rem] border-2 border-ink bg-volt text-ink shadow-[3px_3px_0_var(--color-ink)] group-hover:animate-[vs-wiggle_400ms_var(--ease-spring)]"
-      >
-        {/* Same artwork as src/app/icon.svg. */}
-        <svg viewBox="5 5 38 38" className="size-7 fill-current">
-          <path transform="translate(-.25 -.75)" d="M5.5 9.5H16l6.2 16L29.5 7h12L35 19h8L19 42.5Z" />
-        </svg>
+      <LogoMark className="size-10" />
+      <span className="inline-flex items-baseline gap-1.5 leading-none">
+        <span className="font-wordmark text-[1.75rem] font-extrabold tracking-[-0.03em]">
+          VoltService
+        </span>
+        <span className="font-mono text-[0.8125rem] font-medium opacity-70">LTD</span>
       </span>
-      <span aria-hidden className="inline-flex items-baseline gap-1.5 font-display text-2xl leading-none font-extrabold tracking-[-0.03em]">
-        VoltService
-        <span className="font-mono text-xs font-medium tracking-[0.08em] opacity-70">LTD</span>
-      </span>
+      <span className="sr-only"> home</span>
     </Link>
   );
 }

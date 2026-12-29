@@ -1,9 +1,9 @@
-import type { Accent, IconName } from "@/lib/content/domain/visual";
-
 export type ServiceItem = {
   title: string;
+  /** One line for the home page list. */
+  summary: string;
+  summaryIncludes: string;
+  /** Fuller copy for the Services page. */
   description: string;
-  deliverables: string[];
-  accent: Accent;
-  icon: IconName;
+  includes: readonly string[];
 };
