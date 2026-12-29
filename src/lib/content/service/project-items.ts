@@ -1,8 +1,8 @@
 import type { StaticImageData } from "next/image";
 import type { ProjectItem } from "@/lib/content/domain/project-item";
-import paysmartHome from "@/assets/work/paysmart-home.png";
-import paysmartInvoice from "@/assets/work/paysmart-invoice.png";
-import paysmartSecurity from "@/assets/work/paysmart-security.png";
+import paysmartHome from "@/assets/work/paysmart-home.webp";
+import paysmartInvoice from "@/assets/work/paysmart-invoice.webp";
+import paysmartSecurity from "@/assets/work/paysmart-security.webp";
 
 // Shared by the Home (top 2) and Work (all) pages.
 // Framed per the product-mentioning rules: each entry is presented as an

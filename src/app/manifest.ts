@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Required by the static export (next.config.ts).
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "VoltService Ltd",
