@@ -1,100 +1,77 @@
-// Page-specific copy for "/". Shared cross-page facts (services, work) live in their own files.
+// Copy for "/". Products, services and the founder live in their own files.
 export const homeContent = {
   seo: {
-    title: "VoltService Ltd | Software services built around your business",
+    title: "VoltService | London software studio",
     description:
-      "VoltService Ltd designs and develops reliable websites, applications, and digital systems that help businesses improve operations, serve customers, and grow with confidence.",
+      "VoltService is a London software studio. We build websites, apps and internal systems for businesses, and design, build and run products of our own.",
     path: "/",
   },
   hero: {
-    title: "Software services built around your business.",
-    // Display split: the highlight renders inside the volt "sticker" pill.
-    titleLead: "Software services built around",
-    titleHighlight: "your business.",
-    subtitle:
-      "VoltService Ltd designs and develops reliable websites, applications, and digital systems that help businesses improve operations, serve customers, and grow with confidence.",
-    primaryLabel: "Start a project",
-    primaryHref: "/contact",
-    secondaryLabel: "View our work",
-    secondaryHref: "/work",
-    badges: ["Business websites", "Web applications", "Digital systems", "Ongoing support"],
+    // Set on three lines, as drawn; screen readers read the breaks as spaces.
+    title: "Software for\nthe work around\nthe work.",
+    description:
+      "VoltService is a London software studio. We build websites, apps and internal systems for businesses, and we design, build and run products of our own.",
   },
-  marquee: {
-    label: "What we build",
-    items: [
-      "Business websites",
-      "Web applications",
-      "Digital systems",
-      "Product development",
-      "Integrations",
-      "Ongoing support",
+  productMap: {
+    title: "One company",
+    description: "Services for clients, products of our own.",
+    services: { name: "VoltService", description: "Services for businesses" },
+  },
+  products: {
+    title: "Products we design, build and run.",
+    description:
+      "Our own products are the best evidence of how we work. Each one is a complete system: interface, server, security, release and support.",
+  },
+  principles: {
+    title: "Built close to the problem.",
+    description:
+      "Most software doesn’t fail because a screen is missing. It fails because the awkward work around it was never understood. We start there.",
+    points: [
+      {
+        title: "Start with real work",
+        description:
+          "A repeated invoice, a document chase, a group that can’t find each other. The problem has to exist before the product does.",
+      },
+      {
+        title: "Ship the whole thing",
+        description:
+          "Interface, server, payments, security and release. A useful product is the complete system, not a polished front end.",
+      },
+      {
+        title: "Make ownership clear",
+        description:
+          "Who can see it, approve it, change it and prove what happened. Records and permissions are part of the product.",
+      },
     ],
   },
-  founderSection: {
-    eyebrow: "Who you'll work with",
-    title: "A direct line to the person building it.",
-  },
-  valueSection: {
-    eyebrow: "Why VoltService",
-    title: "A practical software partner for growing businesses.",
+  services: {
+    title: "What we build for clients.",
     description:
-      "VoltService works with businesses that need more than a template website or off-the-shelf tool. We help define the problem, design the right solution, build reliable software, and support it as the business changes.",
+      "The same skills and standards, applied to your business. Software shaped around your work, not another platform to work around.",
   },
-  servicesSection: {
-    eyebrow: "Key services",
-    title: "Services that support real business operations.",
-    description:
-      "VoltService provides software services across the full delivery cycle, from planning and design through development, deployment, and improvement.",
-    actionLabel: "View All Services",
-    actionHref: "/services",
-  },
-  workSection: {
-    eyebrow: "Featured work",
-    title: "Examples of systems built by VoltService.",
-    description:
-      "These are examples of the kind of digital systems VoltService can design and develop for businesses with similar needs.",
-    actionLabel: "View Our Work",
-    actionHref: "/work",
-  },
-  approachSection: {
-    eyebrow: "How we work",
+  process: {
     title: "How we work.",
     description:
-      "Good software starts with understanding the business. VoltService focuses on practical discovery, clear delivery, and maintainable systems.",
-  },
-  reliabilitySection: {
-    eyebrow: "Reliability",
-    title: "Built to be useful beyond launch.",
-    description:
-      "VoltService focuses on software that businesses can depend on. That means clear structure, maintainable implementation, sensible technology choices, and support for future improvement.",
-    bullets: [
-      "Clear project scope and communication.",
-      "Practical technical decisions based on the business need.",
-      "Maintainable code and systems that can grow over time.",
-      "Support for launch, fixes, and future improvements.",
-      "A focus on software that helps people do real work.",
+      "You deal directly with the person building your software, from the first conversation to support after launch.",
+    steps: [
+      {
+        title: "Understand the work",
+        description:
+          "Map the people, records, approvals and exceptions before choosing the technology.",
+      },
+      {
+        title: "Build the smallest useful system",
+        description: "Start with the part that removes real friction, then extend it with evidence.",
+      },
+      {
+        title: "Launch properly",
+        description: "Security, access control, testing and deployment are built in from the start.",
+      },
+      {
+        title: "Stay accountable",
+        description: "Products need ownership after release. We maintain what we ship.",
+      },
     ],
   },
-  whoWeHelpSection: {
-    eyebrow: "Who we help",
-    title: "Who we work with.",
-    description:
-      "VoltService works with businesses that need reliable digital capability, whether that means a better website, a custom application, an internal system, or support improving existing software.",
-    bullets: [
-      "Small and growing businesses that need a stronger digital presence.",
-      "Service businesses that need better customer journeys and enquiry flows.",
-      "Teams relying on manual processes that could be simplified through software.",
-      "Organisations that need internal tools, dashboards, or workflow systems.",
-      "Founders and operators building new digital products.",
-    ],
-  },
-  cta: {
-    title: "Have a website, application, or system to build?",
-    description:
-      "Tell us what you are trying to improve. VoltService can help shape the idea, plan the right solution, and build software that supports your business properly.",
-    primaryLabel: "Start a conversation",
-    primaryHref: "/contact",
-    secondaryLabel: "View work examples",
-    secondaryHref: "/work",
-  },
+  about: { title: "The company behind the products." },
 } as const;

@@ -1,69 +1,35 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-volt text-ink border-ink",
-  secondary: "bg-surface text-text-primary border-line",
-  dark: "bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper",
+  /** The main action on charcoal. */
+  volt: "border-volt bg-volt text-ink hover:border-volt-hover hover:bg-volt-hover",
+  /** The main action on light backgrounds. */
+  charcoal: "border-charcoal bg-charcoal text-on-dark hover:bg-charcoal-raised",
+  /** A second action on charcoal. */
+  outline: "border-line-strong text-on-dark hover:border-on-dark",
 } as const;
 
-export type ButtonVariant = keyof typeof variants;
-
-export function buttonClasses(variant: ButtonVariant = "primary", fullWidth = false) {
+export function buttonClasses(variant: keyof typeof variants, className?: string) {
   return cn(
-    "sticker group inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full border-2 py-3.5 pr-5.5 pl-6 text-base leading-none font-semibold whitespace-nowrap shadow-hard-sm",
-    "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue",
+    "type-label inline-flex min-h-13 items-center justify-center rounded-control border px-6 py-3 text-center transition-colors",
     variants[variant],
-    fullWidth && "w-full",
+    className,
   );
 }
 
-/**
- * A link styled as the pill "sticker" button (Figma component "Button").
- * Internal paths use next/link; mailto/https use a plain anchor.
- */
-export function ButtonLink({
-  href,
-  variant = "primary",
-  icon: Icon = ArrowRight,
-  fullWidth = false,
-  className,
-  children,
-  ...rest
-}: {
+type ButtonLinkProps = {
   href: string;
-  variant?: ButtonVariant;
-  icon?: LucideIcon | null;
-  fullWidth?: boolean;
-  className?: string;
-  children: ReactNode;
-} & Omit<ComponentProps<"a">, "href" | "children" | "className">) {
-  const classes = cn(buttonClasses(variant, fullWidth), className);
-  const inner = (
-    <>
-      <span>{children}</span>
-      {Icon && (
-        <Icon
-          aria-hidden
-          className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-        />
-      )}
-    </>
-  );
+  variant: keyof typeof variants;
+} & Omit<ComponentProps<"a">, "href">;
 
-  if (href.startsWith("/")) {
-    return (
-      <Link href={href} className={classes} {...rest}>
-        {inner}
-      </Link>
-    );
-  }
-
-  return (
-    <a href={href} className={classes} {...rest}>
-      {inner}
-    </a>
+/** A link that looks like a button. Pages on this site use next/link; mailto uses a plain anchor. */
+export function ButtonLink({ href, variant, className, ...rest }: ButtonLinkProps) {
+  const classes = buttonClasses(variant, className);
+  return href.startsWith("/") ? (
+    <Link href={href} className={classes} {...rest} />
+  ) : (
+    <a href={href} className={classes} {...rest} />
   );
 }

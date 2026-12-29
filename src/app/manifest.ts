@@ -8,11 +8,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "VoltService Ltd",
     short_name: "VoltService",
     description:
-      "VoltService Ltd designs and develops reliable websites, applications, and digital systems for businesses that need practical software support.",
+      "A London software studio. Services for businesses, and products of our own.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fff7e8",
-    theme_color: "#ffd60a",
+    background_color: "#f6f6f4",
+    theme_color: "#1c1f23",
     icons: [
       {
         src: "/apple-icon.png",

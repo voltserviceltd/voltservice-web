@@ -1,3 +1,4 @@
+import { homeContent } from "@/lib/content/service/home-content";
 import { clientEnv } from "@/lib/env/env";
 
 export function buildOrganizationJsonLd() {
@@ -6,7 +7,6 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     name: "VoltService Ltd",
     url: clientEnv.siteUrl,
-    description:
-      "VoltService Ltd designs and develops reliable websites, applications, and digital systems that help businesses improve operations, serve customers, and grow with confidence.",
+    description: homeContent.seo.description,
   };
 }

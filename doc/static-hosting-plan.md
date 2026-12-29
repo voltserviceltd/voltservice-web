@@ -105,7 +105,7 @@ This is the switch: from here visitors use the new site. DNS for metalbrain.net 
   `voltserviceltd.co.uk`. Choose the option that prepares the certificate **before** the switch, and add
   the TXT records it gives you.
 - [ ] Once the certificate is ready, replace the A record with Firebase's.
-- [ ] Check that `https://voltserviceltd.metalbrain.net/work` opens the Work page on the new address, and
+- [ ] Check that `https://voltserviceltd.metalbrain.net/work` opens the products on the new home page, and
   that `/research` opens the research part of the privacy policy. Emails already sent link to it.
   If the redirect drops the page and opens the home page instead, use a second Hosting site for the old
   address, with a redirect in `firebase.json` that keeps the path.

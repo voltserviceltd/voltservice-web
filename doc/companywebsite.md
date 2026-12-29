@@ -1,5 +1,10 @@
 # VoltService Company Website Reframing Report
 
+> **Superseded in part, 29 December 2026.** The site now follows the Figma page "Professional redesign":
+> products first as evidence of our work, no Work page (its address redirects to the products on the home
+> page), no product screenshots and one light theme. Where the notes below on positioning, pages, layout or
+> theme differ, the design wins. "Current Contact Approach" and its upgrade triggers still apply.
+
 ## Purpose
 
 Reframe the VoltService website so the company is positioned as a practical software partner, not as a single SaaS product.
