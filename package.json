@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:static": "STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL=https://voltserviceltd.metalbrain.net next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
